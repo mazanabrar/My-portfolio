@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import './Contact.css'; 
@@ -140,16 +140,26 @@ function Contact() {
             </div>
             
             <div className="meta-block">
-              <span>Direct Call</span>
+              <span>Email</span>
               <p>
-                <a href="tel:03485363805" className="phone-link">0348-5363805</a>
+                <a href="mailto:mazanibrar20@gmail.com" className="phone-link">mazanibrar20@gmail.com</a>
+              </p>
+            </div>
+
+            <div className="meta-block">
+              <span>Call / WhatsApp</span>
+              <p>
+                <a href="tel:+923485363805" className="phone-link">+92 348 5363805</a>
               </p>
             </div>
 
             <div className="meta-block">
               <span>Digital Spaces</span>
               <div className="social-links-grid">
-                <a href="https://www.instagram.com/builtbymazan/" target="_blank" rel="noopener noreferrer">Built by Mazan · Instagram</a>
+                <a href="https://wa.me/923485363805" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://www.upwork.com/freelancers/~01cc29ecae562b6fbd" target="_blank" rel="noopener noreferrer">Upwork</a>
+                <a href="https://www.fiverr.com/mazan8056" target="_blank" rel="noopener noreferrer">Fiverr</a>
+                <a href="https://www.instagram.com/builtbymazan/" target="_blank" rel="noopener noreferrer">Instagram</a>
                 <a href="https://github.com/mazanabrar" target="_blank" rel="noreferrer">My GitHub</a>
                 <a href="https://www.linkedin.com/in/mazan-abrar-02b679220?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">LinkedIn</a>
               </div>

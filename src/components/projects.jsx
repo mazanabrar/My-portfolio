@@ -1,32 +1,31 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Project.css';
 
 // Real products and independent concepts are clearly labelled.
 const projects = [
   {
-    "id": "obsidian",
-    "name": "OBSIDIAN Auto Atelier",
-    "type": "concept",
-    "tag": "AUTOMOTIVE · LIVE WEBSITE CONCEPT",
-    "description": "A cinematic automotive detailing site with animated service storytelling and a visual five-stage experience.",
-    "detail": "A self-initiated detailing website concept demonstrating how responsive design, interactive service storytelling, and clear enquiry paths can support a premium business.",
+    "id": "jarvis",
+    "name": "JARVIS Restaurant SaaS",
+    "type": "product",
+    "tag": "AI · RESTAURANT SAAS",
+    "description": "AI-enabled restaurant operations prototype covering customer ordering, kitchen workflows and management insights.",
+    "detail": "A restaurant operations platform prototype exploring touch and voice-based ordering, live kitchen display processes, menu management, business analytics and an AI assistant that answers questions using demonstration data.",
     "tech": [
-      "Responsive design",
-      "JavaScript",
-      "Motion",
-      "UI/UX"
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "AI/LLM"
     ],
-    "img": "/projects/obsidian.svg",
-    "role": "UI Designer & Front-End Developer",
+    "img": "/projects/jarvis.webp",
+    "role": "Full-Stack & AI Developer",
     "features": [
-      "Visual five-stage journey",
-      "Service storytelling",
-      "Mobile-responsive presentation",
-      "Clear enquiry CTA"
+      "Kiosk ordering interface",
+      "Kitchen display workflow",
+      "Menu management & reports",
+      "AI business questions"
     ],
-    "url": "https://obsidian-detailing-demo.vercel.app/",
-    "note": "Portfolio concept, not a commissioned website. Before/after scenes and the enquiry form are illustrative simulations."
+    "note": "AI-powered development prototype; no verified commercial restaurant deployment or real customer metrics."
   },
   {
     "id": "ember",
@@ -52,27 +51,28 @@ const projects = [
     "note": "Independent concept. No restaurant transactions, real orders or paid customer results are claimed."
   },
   {
-    "id": "jarvis",
-    "name": "JARVIS Restaurant SaaS",
-    "type": "product",
-    "tag": "AI · RESTAURANT SAAS",
-    "description": "AI-enabled restaurant operations prototype covering customer ordering, kitchen workflows and management insights.",
-    "detail": "A restaurant operations platform prototype exploring touch and voice-based ordering, live kitchen display processes, menu management, business analytics and an AI assistant that answers questions using demonstration data.",
+    "id": "obsidian",
+    "name": "OBSIDIAN Auto Atelier",
+    "type": "concept",
+    "tag": "AUTOMOTIVE · LIVE WEBSITE CONCEPT",
+    "description": "A cinematic automotive detailing site with animated service storytelling and a visual five-stage experience.",
+    "detail": "A self-initiated detailing website concept demonstrating how responsive design, interactive service storytelling, and clear enquiry paths can support a premium business.",
     "tech": [
-      "React",
-      "FastAPI",
-      "PostgreSQL",
-      "AI/LLM"
+      "Responsive design",
+      "JavaScript",
+      "Motion",
+      "UI/UX"
     ],
-    "img": "/projects/jarvis.png",
-    "role": "Full-Stack & AI Developer",
+    "img": "/projects/obsidian.svg",
+    "role": "UI Designer & Front-End Developer",
     "features": [
-      "Kiosk ordering interface",
-      "Kitchen display workflow",
-      "Menu management & reports",
-      "AI business questions"
+      "Visual five-stage journey",
+      "Service storytelling",
+      "Mobile-responsive presentation",
+      "Clear enquiry CTA"
     ],
-    "note": "AI-powered development prototype; no verified commercial restaurant deployment or real customer metrics."
+    "url": "https://obsidian-detailing-demo.vercel.app/",
+    "note": "Portfolio concept, not a commissioned website. Before/after scenes and the enquiry form are illustrative simulations."
   },
   {
     "id": "cefrise",
@@ -87,7 +87,7 @@ const projects = [
       "Firebase",
       "Supabase"
     ],
-    "img": "/projects/cefrise.png",
+    "img": "/projects/cefrise.webp",
     "role": "Flutter Developer",
     "features": [
       "CEFR vocabulary learning",
@@ -133,7 +133,7 @@ const projects = [
       "PostgreSQL",
       "API"
     ],
-    "img": "/projects/preventive.png",
+    "img": "/projects/preventive.webp",
     "role": "Full-Stack Developer",
     "features": [
       "Actual departmental use",
@@ -162,7 +162,7 @@ function Projects(){
        <div className="glass-shine-layer"/>
        <div className="mag-card-header"><span className="mag-tag">{p.tag}</span><span className="mag-year">{String(i+1).padStart(2,'0')}</span></div>
        <button type="button" className="bbm-card-open" onClick={()=>setSelected(p)} aria-label={'Explore '+p.name}>
-         <div className="mag-visual-wrapper"><img className="project-visual-media" src={p.img} alt={p.name+' project cover'} loading="lazy"/></div>
+         <div className="mag-visual-wrapper"><img className="project-visual-media" src={p.img} alt={p.name+' project cover'} loading="lazy" decoding="async" width="1448" height="1086"/></div>
          <div className="mag-card-body"><h3 className="mag-title">{p.name}</h3><p className="mag-desc">{p.description}</p></div>
        </button>
        <div className="project-mini-stack">{p.tech.map(t=><span key={t}>{t}</span>)}</div>

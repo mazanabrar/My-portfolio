@@ -150,7 +150,8 @@
 /* Meta Block Elements (Location and Socials) */
 .contact-footer-meta {
   display: flex;
-  gap: 60px;
+  flex-wrap: wrap;
+  gap: 28px 48px;
 }
 
 .meta-block span {
@@ -172,6 +173,7 @@
 
 .social-links-grid {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-top: 6px;
 }
@@ -283,4 +285,13 @@
   .contact-glass-card {
     padding: 24px 18px;
   }
+}
+.meta-block .phone-link {
+  color: var(--text-h);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.meta-block .phone-link:hover {
+  color: var(--accent);
 }

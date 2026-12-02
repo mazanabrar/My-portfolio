@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import './navbar.css'; 
 
 function Navbar() {
@@ -20,9 +20,9 @@ function Navbar() {
 
   // Explicit mapping structure for smooth anchors
   const navLinks = [
+    { name: 'Services', targetId: 'services' },
     { name: 'About', targetId: 'about' },
     { name: 'Stack', targetId: 'skills' },
-    { name: 'Services', targetId: 'services' },
     { name: 'Work', targetId: 'projects' },
   ];
 

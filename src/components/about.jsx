@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // React Icons Imported Perfectly
-import { FaReact, FaPhp, FaLaravel, FaHtml5, FaCss3Alt, FaBootstrap, FaFigma } from 'react-icons/fa';
+import { FaReact, FaPhp, FaLaravel, FaFigma } from 'react-icons/fa';
 import { SiFlutter, SiDart, SiTailwindcss, SiPostgresql } from 'react-icons/si';
 import './About.css';
 
@@ -86,12 +86,22 @@ Route::middleware('auth:sanctum')->group(function () {
       filename: 'Database.php',
       code: `<?php
 
-class Database Connection {
-    private pdo $conn;
+namespace App\\Services;
 
-    public function __construct() {
-        $this->conn = new PDO("pgsql:host=localhost;dbname=prod", "dev", "secret");
-        $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+use PDO;
+
+final class Database
+{
+    private PDO $conn;
+
+    public function __construct()
+    {
+        $this->conn = new PDO(
+            sprintf('pgsql:host=%s;dbname=%s', env('DB_HOST'), env('DB_DATABASE')),
+            env('DB_USERNAME'),
+            env('DB_PASSWORD'),
+            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
+        );
     }
 }`
     },
@@ -119,47 +129,6 @@ class Database Connection {
   <div class="text-cyan-400 text-lg">✦</div>
   <span class="font-bold text-white">JIT Compiler Active</span>
 </div>`
-    },
-    { 
-      name: 'Bootstrap', 
-      icon: <FaBootstrap />, 
-      color: '#7952B3',
-      filename: 'layout.html',
-      code: `<div class="container-fluid padding-y-lg">
-  <div class="row g-4 align-items-center justify-content-center">
-    <div class="col-12 col-lg-7 bento-card-narrative">
-      <h3 className="display-6 fw-bold">Grid Matrix</h3>
-    </div>
-  </div>
-</div>`
-    },
-    { 
-      name: 'HTML5', 
-      icon: <FaHtml5 />, 
-      color: '#E34F26',
-      filename: 'index.html',
-      code: `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>From idea to shipped product Portfolio</title>
-</head>
-<body>
-    <main id="root" class="dom-rendering-active"></main>
-</body>
-</html>`
-    },
-    { 
-      name: 'CSS3', 
-      icon: <FaCss3Alt />, 
-      color: '#1572B6',
-      filename: 'GlowEffects.css',
-      code: `.about-code-ide:hover {
-  border-color: var(--active-tech-color, var(--accent)) !important;
-  box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.2), 
-    0 0 35px -10px var(--active-tech-glow, var(--accent-glow)) !important;
-}`
     }
   ];
 
