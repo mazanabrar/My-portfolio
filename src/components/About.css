@@ -1,469 +1,94 @@
-/* ===================================================
-   🪐 BASE CANVAS & GRID LAYOUT
-   =================================================== */
-.about-section {
-  position: relative;
-  padding: 140px 24px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  background: transparent !important;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* 🟢 NEW: MASSIVE DYNAMIC AMBIENT BACKGROUND GLOW CORE DIRECTIVES */
-.about-ambient-glow {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 1; /* Renders perfectly behind bento cards */
-  filter: blur(160px); /* Hyper smooth velvet blur scale */
-  opacity: 0.18; /* Soft subtle glow authority retained */
-  transition: background-color 0.6s ease;
-}
-
-.main-glow-top-left {
-  width: 800px;
-  height: 800px;
-  /* Drops a breathing neon aura pulling dynamic system accent variables */
-  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
-  top: -10%;
-  left: -15%;
-}
-
-.main-glow-bottom-right {
-  width: 700px;
-  height: 700px;
-  /* Velvet purple balance point anchoring the bottom bento block scales */
-  background: radial-gradient(circle, rgba(123, 31, 162, 0.7) 0%, rgba(0,0,0,0) 70%);
-  bottom: -5%;
-  right: -10%;
-}
-
-:root[data-theme="light"] .about-ambient-glow {
-  opacity: 0.08; /* Blinding prevention protocol for light mode base canvas scaling */
-  filter: blur(130px);
-}
-
-.about-container {
-  width: 100%;
-  max-width: 1100px;
-  position: relative;
-  z-index: 2; /* Ensures bento grid remains interactable over glows */
-}
-
-.eyebrow {
-  font-family: var(--mono, 'Courier New', monospace);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.about-headline {
-  font-size: clamp(32px, 4.5vw, 48px);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--text-h);
-  max-width: 850px;
-  letter-spacing: -0.02em;
-  margin-bottom: 60px;
-  transition: color 0.4s ease;
-}
-
-/* 🧱 GRID SPREADS CONFIG */
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 32px;
-  width: 100%;
+  gap: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
-.main-narrative-split { 
-  margin-bottom: 32px; 
+.about-intro .section-head { margin-bottom: var(--space-6); }
+
+.about-copy {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 62ch;
 }
 
-.narrative-card { 
-  grid-column: span 7; 
-}
-
-.pipeline-visual-card {
-  grid-column: span 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.about-code-ide { 
-  grid-column: span 5; 
-}
-
-.toolkit-card { 
-  grid-column: span 7; 
-}
-
-/* ===================================================
-   🔮 HIGH-END FROSTED BENTO CARDS
-   =================================================== */
-.about-card {
-  position: relative;
-  padding: 40px;
-  border-radius: 28px;
-  background: var(--social-bg);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-}
-
-.card-glass-glow {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 50%);
-  pointer-events: none;
-}
-
-.section-sub-title {
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin: 0 0 16px 0;
-}
-
-.highlight-lead, .pipeline-lead {
-  font-size: clamp(22px, 3vw, 28px);
-  font-weight: 800;
-  color: var(--text-h);
-  margin: 0 0 20px 0;
-  letter-spacing: -0.01em;
-}
-
-.about-card p {
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--text);
-  margin: 0 0 18px 0;
-  opacity: 0.9;
-}
-
-.about-ai-note {
-  margin-top: 28px;
-  padding: 16px 20px;
-  border-radius: 14px;
-  background: var(--code-bg);
-  border-left: 3px solid var(--accent);
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text);
-}
-
-/* ===================================================
-   ⚡ THE TECH PIPELINE FLOW VISUALIZATION DIRECTIVES
-   =================================================== */
-.pipeline-flow-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 24px 0;
-  margin-bottom: 20px;
-}
-
-.pipeline-node {
-  position: relative;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-.node-figma { color: #f24e1e; }
-.node-frontend { color: #02569b; }
-.node-backend { color: #ff2d20; }
-.node-database { color: #336791; }
-
-.pipeline-node:hover {
-  transform: scale(1.15);
-  border-color: var(--accent);
-  box-shadow: 0 0 15px var(--accent-glow);
-}
-
-.node-caption {
-  position: absolute;
-  bottom: -22px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text);
-  opacity: 0.7;
-  white-space: nowrap;
-}
-
-.pipeline-connector-line {
-  position: relative;
-  flex: 1;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 0 8px;
-  overflow: hidden;
-}
-
-.pipeline-pulse-dot {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--accent));
-}
-
-/* ===================================================
-   📊 LIVE PIPELINE TERMINAL OUTPUTS
-   =================================================== */
-.pipeline-terminal-terminal {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 14px 18px;
-  font-family: var(--mono, monospace);
-}
-
-.terminal-top-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.term-dot-red {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #ff5f56;
-}
-
-.term-text-title {
-  font-size: 11px;
-  color: var(--text);
-  opacity: 0.5;
-}
-
-.terminal-log-output {
-  min-height: 24px;
-  display: flex;
-  align-items: center;
-}
-
-.log-line-item {
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.log-line-item.type-success { color: #10b981; }
-.log-line-item.type-process { color: #f59e0b; }
-.log-line-item.type-info { color: #3b82f6; }
-
-/* ===================================================
-   💻 THE DYNAMIC SYNTAX HIGHLIGHTED IDE SHELL
-   =================================================== */
-.about-code-ide {
-  background: rgba(13, 16, 22, 0.88);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  overflow: hidden;
-  font-family: var(--mono, 'Courier New', monospace);
-  display: flex;
-  flex-direction: column;
-  min-height: 340px;
-  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.about-code-ide:hover,
-.about-code-ide {
-  border-color: var(--active-tech-color) !important;
-  box-shadow: 
-    0 25px 50px rgba(0, 0, 0, 0.25), 
-    0 0 35px -10px var(--active-tech-glow) !important;
-}
-
-.ide-header {
-  display: flex;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 0 20px;
-  height: 48px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.ide-tab-container {
-  margin-left: 20px;
-  display: flex;
-  height: 100%;
-  align-items: flex-end;
-}
-
-.ide-tab {
-  font-size: 12px;
-  font-weight: 600;
-  color: #929dae;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 8px 8px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: none;
-}
-
-.tab-icon {
-  display: flex;
-  align-items: center;
-  font-size: 13px;
-}
-
-.ide-body { 
-  padding: 24px; 
-  overflow-y: auto;
-  overflow-x: auto;
-  flex: 1;
-}
-
-.ide-body pre { 
-  margin: 0;
-  white-space: pre-wrap; 
-  word-wrap: break-word;
-}
-
-.raw-code-stream {
-  font-size: 13px; 
-  line-height: 1.6; 
-  color: #ced6e2;
+.about-motto {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
   font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--accent);
 }
 
-/* ===================================================
-   🧱 TECHNOLOGY BADGE PILL WALL (INTERACTIVE HOVER MAP)
-   =================================================== */
-.toolkit-desc { font-size: 14.5px; color: var(--text); margin-bottom: 24px !important; }
-.tech-badge-wall { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.tech-badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 16px;
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: 
-    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
-    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.process {
+  position: relative;
+  align-self: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
 }
 
-.tech-badge-pill:hover,
-.tech-badge-active {
-  border-color: var(--pill-hover-color) !important;
-  background-color: var(--code-bg);
-  box-shadow: 0 10px 25px var(--pill-hover-glow), inset 0 0 10px var(--pill-hover-glow) !important;
+.process-title {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--space-6);
 }
 
-.badge-icon-wrap { display: flex; align-items: center; font-size: 18px; color: var(--icon-brand-color); }
-.badge-name { font-size: 13.5px; font-weight: 700; color: var(--text-h); }
-
-/* ===================================================
-   ☀️ HIGH-CONTRAST LIGHT THEME ADAPTATION OVERRIDES
-   =================================================== */
-:root[data-theme="light"] .pipeline-visual-card {
-  background: var(--social-bg);
-  border-color: var(--border);
+.process-line {
+  position: absolute;
+  top: calc(clamp(1.5rem, 1rem + 2vw, 2.5rem) + 4.25rem);
+  bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  left: calc(clamp(1.5rem, 1rem + 2vw, 2.5rem) + 17px);
+  width: 1px;
+  background: var(--line-strong);
 }
 
-:root[data-theme="light"] .pipeline-connector-line {
-  background: rgba(0, 0, 0, 0.08) !important;
+.process-line-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
 }
 
-:root[data-theme="light"] .pipeline-pulse-dot {
-  background: linear-gradient(90deg, transparent, var(--accent)) !important;
+.process-list { display: grid; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+
+.process-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: var(--space-4);
 }
 
-:root[data-theme="light"] .pipeline-node {
-  background: #ffffff !important;
-  border-color: var(--border) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+.ps-num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
 }
 
-:root[data-theme="light"] .node-figma { color: #e03e15; }
-:root[data-theme="light"] .node-frontend { color: #024680; }
-:root[data-theme="light"] .node-backend { color: #e11d12; }
-:root[data-theme="light"] .node-database { color: #244d6d; }
-
-:root[data-theme="light"] .pipeline-node:hover {
-  border-color: var(--accent) !important;
-  box-shadow: 0 8px 20px var(--accent-glow) !important;
+.process-step h4 {
+  font-size: var(--fs-md);
+  margin-bottom: 4px;
+  padding-top: 6px;
 }
 
-:root[data-theme="light"] .node-caption {
-  color: var(--text-h) !important;
-  opacity: 0.8;
-}
+.process-step p { font-size: var(--fs-sm); }
 
-:root[data-theme="light"] .pipeline-terminal-terminal {
-  background: rgba(15, 20, 30, 0.95) !important;
-  border-color: rgba(0, 0, 0, 0.15);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-:root[data-theme="light"] .term-text-title {
-  color: #8e9aa8 !important;
-  opacity: 0.8;
-}
-
-:root[data-theme="light"] .log-line-item.type-success { color: #34d399 !important; }
-:root[data-theme="light"] .log-line-item.type-process { color: #fbbf24 !important; }
-:root[data-theme="light"] .log-line-item.type-info { color: #60a5fa !important; }
-
-/* Light Theme Code View protection layer */
-:root[data-theme="light"] .about-code-ide {
-  background: #0d1016 !important; 
-  border-color: rgba(0, 0, 0, 0.15);
-}
-
-/* ===================================================
-   📱 RESPONSIVE MEDIA BREAKPOINTS
-   =================================================== */
-@media (max-width: 960px) {
-  .about-headline { margin-bottom: 40px; }
-  .narrative-card, .pipeline-visual-card, .about-code-ide, .toolkit-card {
-    grid-column: span 12;
-  }
-  .main-narrative-split { display: flex; flex-direction: column; gap: 32px; }
-  .about-code-ide { min-height: 280px; }
-}
-
-@media (max-width: 560px) {
-  .about-section { padding: 80px 16px; }
-  .about-card { padding: 24px; border-radius: 20px; }
-  .about-headline { font-size: 28px; margin-bottom: 32px; }
-  .highlight-lead { font-size: 22px; }
-  .pipeline-flow-container { padding: 16px 0 28px 0; }
-  .pipeline-node { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
-  .node-caption { font-size: 9px; bottom: -20px; }
+@media (min-width: 960px) {
+  .about-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .process { position: sticky; top: calc(var(--header-h) + 24px); }
 }

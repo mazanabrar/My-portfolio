@@ -1,31 +1,28 @@
-import Navbar from './components/navbar'; // Match your exact file name (navbar or Navbar)
+import SmoothScroll from './components/SmoothScroll';
+import Header from './components/Header';
 import Hero from './components/Hero';
-import About from './components/about'// <--- Fixed: Capital 'A' to match About.jsx
-import Skills from './components/skills'; // Match your exact file name (skills or Skills)
-import Projects from './components/projects';
+import Work from './components/Work';
 import Services from './components/Services';
-import Contact from './components/contact'; // Match your exact file name (contact or Contact)
+import About from './components/About';
+import Stack from './components/Stack';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 
-import './App.css';
-
-function App() {
+export default function App() {
   return (
     <>
-      {/* Navbar ko top layer par azaad rakhne ke liye wrapper */}
-      <div style={{ position: 'relative', zIndex: 999999 }}>
-        <Navbar />
-      </div>
-
-      {/* Saara content ek main tag mein jo rigid layer 1 par rahega */}
-      <main style={{ position: 'relative', zIndex: 1, backgroundColor: 'transparent' }}>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <SmoothScroll />
+      <Header />
+      <main id="main" tabIndex={-1}>
         <Hero />
+        <Work />
         <Services />
         <About />
-        <Skills />
-        <Projects />
+        <Stack />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }
-export default App;

@@ -1,297 +1,147 @@
-/* Contact Section Core Setup */
-.contact-section {
-  position: relative;
-  padding: 160px 24px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent !important; /* Absorbs global index blurs */
-  overflow: hidden;
-  box-sizing: border-box;
+.contact-grid {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 3vw, 5rem);
 }
 
-/* 🪐 FOOTER NEON RADIAL ORB (Dynamic Backlighting Core) */
-.contact-neon-core {
-  position: absolute;
-  width: 700px;
-  height: 400px;
-  background: radial-gradient(ellipse at center, var(--accent-glow) 0%, rgba(0, 0, 0, 0) 70%);
-  filter: blur(120px);
-  bottom: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  pointer-events: none;
-  transition: background 0.4s ease;
+.contact-info .section-head { margin-bottom: var(--space-6); }
+
+.contact-direct {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  margin-bottom: var(--space-6);
 }
 
-/* Centralizing Alignment Controller */
-.contact-container {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
+.cd-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
+.cd-label:not(:first-child) { margin-top: var(--space-4); }
 
-/* 🔮 Master Liquid Frosted Glass Box */
-.contact-glass-card {
-  padding: 60px;
-  border-radius: 40px;
-  background: var(--social-bg);
-  backdrop-filter: blur(30px) saturate(160%);
-  -webkit-backdrop-filter: blur(30px) saturate(160%);
-  
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
+.email-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 
-/* 🟢 Availability Pulse Row Badge */
-.status-badge-row {
+.email-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--code-bg);
-  border: 1px solid var(--border);
-  padding: 8px 18px;
-  border-radius: 30px;
-  margin-bottom: 32px;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.pulse-green-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #10b981; /* Premium Clean Green Emerald */
-  border-radius: 50%;
-  position: relative;
-}
-
-.pulse-green-dot::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #10b981;
-  border-radius: 50%;
-  animation: pulseRadar 1.8s infinite ease-in-out;
-}
-
-@keyframes pulseRadar {
-  0% { transform: scale(1); opacity: 0.8; }
-  100% { transform: scale(2.5); opacity: 0; }
-}
-
-.status-text {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-h);
-  transition: color 0.4s ease;
-}
-
-.contact-eyebrow {
-  margin-bottom: 14px;
-}
-
-.contact-headline {
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--text-h);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 0.9rem + 1.2vw, 1.625rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  margin-bottom: 16px;
-  transition: color 0.4s ease;
+  color: var(--text-strong);
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--t-fast);
+}
+.email-link:hover { text-decoration-color: var(--accent); }
+.email-link svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+
+.phone-link { color: var(--text-strong); font-weight: 500; }
+.phone-link:hover { color: var(--accent); }
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
-.contact-subtext {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--text);
-  max-width: 600px;
-  margin-bottom: 40px;
-  transition: color 0.4s ease;
-}
-
-/* 💎 Dynamic Core High-Contrast Button */
-.contact-primary-btn {
+.social-list a {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background-color: var(--text-h); /* Inverts cleanly between black and stark white */
-  color: var(--bg);
-  text-decoration: none;
-  padding: 16px 36px;
-  border-radius: 40px;
-  font-size: 15px;
-  font-weight: 700;
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  border: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
 }
+.social-list a:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.social-list svg { width: 14px; height: 14px; color: var(--muted); }
 
-.contact-primary-btn:hover {
-  background-color: var(--accent); 
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px var(--accent-glow);
-}
-
-.contact-divider {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 48px 0 32px 0;
-  transition: border-color 0.4s ease;
-}
-
-/* Meta Block Elements (Location and Socials) */
-.contact-footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px 48px;
-}
-
-.meta-block span {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text);
-  opacity: 0.7;
-}
-
-.meta-block p {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-h);
-  margin: 6px 0 0 0;
-  transition: color 0.4s ease;
-}
-
-.social-links-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 6px;
-}
-
-.social-links-grid a {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-h);
-  text-decoration: none;
-  position: relative;
-  transition: color 0.25s ease;
-}
-
-.social-links-grid a::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  transform: scaleX(0);
-  height: 2px;
-  bottom: -2px;
-  left: 0;
-  background-color: var(--accent);
-  transform-origin: bottom right;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.social-links-grid a:hover {
-  color: var(--accent);
-}
-
-.social-links-grid a:hover::after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
-}
-
-/* 📝 Real-time Form Layout Structure */
-.contact-realtime-form {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 100%;
-  margin: 28px 0 12px 0;
-}
-
-.form-group-row {
+/* Form */
+.contact-form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: var(--space-5);
+  align-self: start;
+  padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
 }
 
-@media (max-width: 600px) {
-  .form-group-row {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+.field-row { display: grid; gap: var(--space-5); }
+
+.field { display: grid; gap: 8px; }
+
+.field label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-strong);
 }
 
-/* ⚡ PREMIUM MINIMALIST GLASS INPUT ARCHITECTURE */
-.contact-input-field {
+.optional { color: var(--muted); font-weight: 400; }
+
+.field input,
+.field select,
+.field textarea {
   width: 100%;
-  background: var(--code-bg); /* Fluid dynamic inset variable mesh background */
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 15px 18px;
-  font-size: 15px;
-  font-family: var(--sans);
-  color: var(--text-h);
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 1rem; /* ≥16px prevents iOS zoom on focus */
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.field select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+.field textarea { resize: vertical; min-height: 140px; }
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
   outline: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Focused Glow Match to Your Accent Blue Color */
-.contact-input-field:focus {
-  background: var(--bg); /* Inverts cleanly to deep black or flat pure slate */
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-glow);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.textarea-field {
-  resize: vertical;
-  min-height: 120px;
+.field input:user-invalid,
+.field textarea:user-invalid { border-color: #f87171; }
+
+.field-hint { font-size: var(--fs-xs); color: var(--muted); }
+
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.submit-btn { width: 100%; }
+.submit-btn:hover svg { transform: translate(3px, -2px); }
+
+.form-status { min-height: 1.5em; font-size: var(--fs-sm); }
+.form-status.is-success { color: var(--success); }
+.form-status.is-error { color: #f87171; }
+:root[data-theme='light'] .form-status.is-error { color: #b91c1c; }
+
+@media (min-width: 640px) {
+  .field-row { grid-template-columns: 1fr 1fr; }
 }
 
-/* 📱 Small Screens Responsive Mechanics */
-@media (max-width: 650px) {
-  .contact-section { padding: 78px 16px; }
-  .contact-glass-card { padding: 32px 24px; border-radius: 28px; }
-  .contact-footer-meta { flex-direction: column; gap: 24px; }
-  .contact-primary-btn { width: 100%; justify-content: center; }
-  
-  .status-badge-row {
-    width: 100%;
-    align-items: flex-start;
-    border-radius: 20px;
-  }
-  .status-text {
-    line-height: 1.4;
-  }
-  .contact-headline {
-    font-size: clamp(30px, 9vw, 36px);
-  }
-  .social-links-grid {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-}
-
-@media (max-width: 380px) {
-  .contact-glass-card {
-    padding: 24px 18px;
-  }
-}
-.meta-block .phone-link {
-  color: var(--text-h);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.meta-block .phone-link:hover {
-  color: var(--accent);
+@media (min-width: 960px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
 }

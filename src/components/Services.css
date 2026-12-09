@@ -1,150 +1,78 @@
-.services-section {
-  position: relative;
-  padding: 110px 24px;
-}
-
-.services-container {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.services-headline {
-  color: var(--text-h);
-  font-size: clamp(30px, 4vw, 46px);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  margin: 10px 0 14px;
-}
-
-.services-intro {
-  max-width: 680px;
-  color: var(--text);
-  font-size: 17px;
-  line-height: 1.65;
-  margin: 0 0 44px;
-}
-
-.services-grid {
+.service-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  gap: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--line);
+  gap: 1px;
 }
 
-.service-card {
+.service {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 30px 28px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--social-bg);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
+  gap: var(--space-4);
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  background: var(--bg);
+  transition: background-color var(--t-med);
 }
 
-.service-featured {
-  border-color: var(--accent-border);
-  background:
-    linear-gradient(160deg, var(--accent-bg), transparent 60%),
-    var(--social-bg);
+.service:hover { background: var(--bg-soft); }
+
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.service-icon svg { width: 20px; height: 20px; }
+
+.service h3 { font-size: var(--fs-lg); }
+
+.service-summary { font-size: var(--fs-sm); max-width: 52ch; }
+
+.service-list {
+  display: grid;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--text-strong);
 }
 
-.service-tag {
-  align-self: flex-start;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
+.service-list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.service-list li::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 1px;
+  background: var(--accent);
+  transform: translateY(-4px);
+}
+
+.service-proof {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--text);
+}
+
+.service-proof span {
+  font-family: var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
-  padding: 6px 10px;
-  border: 1px solid var(--accent-border);
-  border-radius: 999px;
-  margin-bottom: 18px;
+  color: var(--muted);
+  margin-right: 10px;
 }
 
-.service-card h3 {
-  color: var(--text-h);
-  font-size: 22px;
-  line-height: 1.25;
-  margin: 0 0 12px;
-}
-
-.service-card p {
-  color: var(--text);
-  font-size: 15.5px;
-  line-height: 1.6;
-  margin: 0 0 20px;
-}
-
-.service-card ul {
-  list-style: none;
-  padding: 0;
-  margin: auto 0 0;
-  display: grid;
-  gap: 9px;
-}
-
-.service-card li {
-  color: var(--text-h);
-  font-size: 14.5px;
-  font-weight: 600;
-  padding-left: 24px;
-  position: relative;
-}
-
-.service-card li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 800;
-}
-
-.services-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 36px;
-}
-
-.services-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 14px 20px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  color: var(--text-h);
-  font-weight: 700;
-  font-size: 15px;
-  text-decoration: none;
-  background: var(--social-bg);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.services-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-border);
-}
-
-.services-btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-@media (max-width: 960px) {
-  .services-grid { grid-template-columns: 1fr; }
-  .services-section { padding: 80px 20px; }
-  .services-cta { justify-content: center; }
-}
-
-.service-note {
-  display: block;
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-  color: var(--accent);
-  font-size: 12.5px;
-  line-height: 1.5;
+@media (min-width: 768px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
 }
